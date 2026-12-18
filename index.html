@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2f5d3a">
+<title>Тепличное хозяйство · ЛАВАНДА, Чайковский</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#234B2C;
+    --green:#4a8354;
+    --green-bright:#2DBE60;
+    --green-soft:#e9f2e6;
+    --cream:#f7fbf4;
+    --sage:#eaf3e4;
+    --rose:#d97b9c;
+    --lilac:#a98cc8;
+    --ink:#1c2a1c;
+    --muted:#5f7358;
+    --dark:#22382a;
+    --line:rgba(74,131,84,.16);
+    --shadow:0 10px 30px rgba(35,75,44,.12);
+    --shadow-lg:0 18px 44px rgba(35,75,44,.20);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,var(--cream) 0%,var(--sage) 60%,#e2eeda 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+    padding-bottom:calc(82px + env(safe-area-inset-bottom));
+  }
+
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;will-change:transform}
+  .bg i:nth-child(1){width:280px;height:280px;background:var(--lilac);top:-60px;right:-70px;animation:float1 14s ease-in-out infinite}
+  .bg i:nth-child(2){width:260px;height:260px;background:var(--green-bright);bottom:8%;left:-90px;opacity:.35;animation:float2 17s ease-in-out infinite}
+  .bg i:nth-child(3){width:200px;height:200px;background:var(--rose);top:42%;right:-80px;opacity:.28;animation:float1 20s ease-in-out infinite reverse}
+  @keyframes float1{50%{transform:translate3d(-24px,30px,0) scale(1.08)}}
+  @keyframes float2{50%{transform:translate3d(30px,-22px,0) scale(1.12)}}
+
+  .page{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 14px}
+
+  .hero-media{
+    position:relative;height:clamp(210px,52vw,270px);
+    border-radius:0 0 30px 30px;overflow:hidden;
+    background:linear-gradient(135deg,#9ec49a,#2f5d3a);
+    box-shadow:var(--shadow-lg);
+  }
+  .hero-media img{width:100%;height:100%;object-fit:cover;display:block;
+    transform:scale(1.06);animation:kenburns 14s ease-out forwards}
+  @keyframes kenburns{to{transform:scale(1)}}
+  .hero-media::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,40,22,.15) 0%,transparent 35%,rgba(20,40,22,.45) 100%);z-index:1}
+  .hero-media.no-img img{display:none}
+  .hero-media.no-img::after{content:"🌿";position:absolute;inset:0;display:grid;place-items:center;
+    font-size:74px;z-index:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+
+  .hero-logo{
+    width:118px;height:118px;border-radius:50%;
+    margin:-60px auto 0;position:relative;z-index:3;overflow:hidden;
+    border:6px solid #fff;background:var(--green-soft);
+    box-shadow:0 12px 30px rgba(35,75,44,.30);
+    animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both .25s;
+  }
+  .hero-logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-logo.no-img img{display:none}
+  .hero-logo.no-img::after{content:"🌷";position:absolute;inset:0;display:grid;place-items:center;font-size:54px}
+  @keyframes pop{from{opacity:0;transform:scale(.6) translateY(14px)}to{opacity:1;transform:none}}
+
+  .hero-text{text-align:center;padding:14px 6px 0}
+  .brand{
+    font-family:'Playfair Display',serif;font-weight:800;
+    font-size:clamp(27px,8.6vw,40px);line-height:1.06;letter-spacing:.02em;
+    text-transform:uppercase;color:var(--green-deep);text-wrap:balance;
+  }
+  @supports (-webkit-background-clip:text){
+    .brand{background:linear-gradient(160deg,#2f5d3a 0%,#4a8354 55%,#6fae74 100%);
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+    background:rgba(255,255,255,.7);border:1px solid var(--line);
+    color:var(--green-deep);font-weight:600;font-size:12.5px;
+    padding:7px 14px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 4px 14px rgba(35,75,44,.08);
+  }
+  .chip svg{width:13px;height:13px;flex:none}
+  .slogan{
+    font-style:italic;color:var(--muted);font-size:14.5px;line-height:1.6;
+    margin:14px auto 0;max-width:380px;
+  }
+
+  /* Иконки-приложения — поменьше */
+  .appicon{
+    width:30px;height:30px;border-radius:8px;flex:none;
+    display:grid;place-items:center;color:#fff;font-weight:800;
+    font-size:12px;letter-spacing:-.2px;line-height:1;
+    box-shadow:0 3px 8px rgba(0,0,0,.12);
+  }
+  .appicon svg{width:17px;height:17px;display:block}
+  .appicon.vk{background:#0077FF}
+  .appicon.tg{background:linear-gradient(180deg,#2AABEE,#229ED9)}
+  .appicon.ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}
+  .appicon.gis{background:linear-gradient(180deg,#34D26B,#21A855);font-size:8px;font-weight:900;letter-spacing:-.4px}
+  .appicon.small{width:28px;height:28px;border-radius:7px}
+  .appicon.small svg{width:15px;height:15px}
+
+  /* ОТЗЫВЫ — кнопки поменьше */
+  .reviews{
+    margin-top:26px;background:rgba(255,255,255,.65);border:1px solid var(--line);
+    border-radius:24px;padding:22px 18px;text-align:center;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow);
+  }
+  .reviews h2{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;color:var(--green-deep)}
+  .reviews p{font-size:13.5px;color:var(--muted);line-height:1.55;margin:8px 0 16px}
+  .btn-dark{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    background:var(--dark);color:#fff;text-decoration:none;font-weight:600;font-size:15px;
+    border-radius:14px;padding:12px 16px;margin-top:10px;min-height:46px;
+    box-shadow:0 8px 20px rgba(34,56,42,.35);transition:transform .18s,box-shadow .18s;
+  }
+  .btn-dark:active{transform:scale(.96)}
+  .btn-dark:hover{box-shadow:0 12px 26px rgba(34,56,42,.45)}
+
+  /* ЗАКАЗ — поменьше */
+  .btn-order{
+    display:flex;align-items:center;justify-content:center;gap:11px;
+    margin-top:22px;padding:13px 18px;border-radius:16px;text-decoration:none;
+    font-weight:700;font-size:16px;color:#fff;min-height:48px;
+    background:linear-gradient(135deg,#5a9a64,#2f5d3a);
+    box-shadow:0 12px 26px rgba(47,93,58,.40);transition:transform .18s,box-shadow .18s;
+  }
+  .btn-order svg{width:20px;height:20px}
+  .btn-order:active{transform:scale(.97)}
+  .btn-order:hover{box-shadow:0 16px 32px rgba(47,93,58,.5)}
+
+  .divider{display:flex;align-items:center;gap:14px;margin:28px 6px 12px;color:#7d9377;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  .divider svg{width:15px;height:15px;flex:none}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* КАРТОЧКИ — поменьше */
+  .card{
+    display:flex;align-items:center;gap:12px;background:#fff;
+    border:1px solid rgba(255,255,255,.8);
+    border-radius:16px;padding:11px 14px;margin-top:10px;min-height:52px;
+    text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;
+    box-shadow:0 6px 18px rgba(35,75,44,.08);transition:transform .18s,box-shadow .18s;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .card:active{transform:scale(.98)}
+  .card .chev{margin-left:auto;color:#b7c9b1;flex:none}
+  .card.info{cursor:default;background:rgba(255,255,255,.6)}
+  .card.info:hover{transform:none;box-shadow:0 6px 18px rgba(35,75,44,.08)}
+  .card.info small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+  .clock-ico{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--green-soft)}
+  .clock-ico svg{width:17px;height:17px}
+
+  footer{text-align:center;color:#8aa084;font-size:12.5px;margin-top:30px;line-height:1.6}
+
+  /* ЛИПКАЯ ПАНЕЛЬ — поменьше */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(247,251,244,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);
+    transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .sticky.show{transform:none}
+  .sticky a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 14px;border-radius:13px;text-decoration:none;font-weight:700;font-size:14.5px;min-height:44px;
+    transition:transform .15s;
+  }
+  .sticky a:active{transform:scale(.96)}
+  .sticky .s-call{background:#fff;color:var(--green-deep);border:1.5px solid var(--green)}
+  .sticky .s-order{background:linear-gradient(135deg,#5a9a64,#2f5d3a);color:#fff;box-shadow:0 8px 18px rgba(47,93,58,.35)}
+  .sticky svg{width:17px;height:17px;flex:none}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .hero-media img{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<div class="page">
+
+  <header>
+    <div class="hero-media">
+      <img src="banner.jpg" alt="Теплица ЛАВАНДА" loading="eager" decoding="async"
+           onerror="this.closest('.hero-media').classList.add('no-img')">
+    </div>
+    <div class="hero-logo">
+      <img src="logo.jpg" alt="Логотип ЛАВАНДА" loading="eager" decoding="async"
+           onerror="this.closest('.hero-logo').classList.add('no-img')">
+    </div>
+    <div class="hero-text">
+      <h1 class="brand">Тепличное хозяйство</h1>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2f5d3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        г. Чайковский
+      </span>
+      <p class="slogan">ЛАВАНДА — тепличное хозяйство в г. Чайковском по выращиванию и розничной, оптовой продаже срезанных роз.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="reviews reveal">
+      <h2>Оцените нас на картах</h2>
+      <p>Будем благодарны за вашу оценку и честный отзыв.<br>Спасибо, что выбираете нас!</p>
+      <a class="btn-dark" href="https://vk.ru/reviews-229614800" target="_blank" rel="noopener">
+        <span class="appicon small vk">VK</span> Отзыв в ВК
+      </a>
+      <a class="btn-dark" href="https://2gis.ru/chajkovskij/branches/70000001076326299/geo/70030076249140374/54.117232%2C56.750846/tab/reviews?m=54.119839%2C56.751627%2F17.64" target="_blank" rel="noopener">
+        <span class="appicon small gis">2ГИС</span> Отзывы в 2ГИС
+      </a>
+    </section>
+
+    <a class="btn-order reveal" href="https://vk.ru/market-229614800" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      Оформить заказ
+    </a>
+
+    <div class="divider">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 7-9 7-9s7 4 7 9a7 7 0 0 1-7 7z"/><path d="M11 20V9"/></svg>
+      Наши соцсети
+    </div>
+
+    <a class="card reveal" href="https://vk.ru/lavandachaikovskiy" target="_blank" rel="noopener">
+      <span class="appicon vk">VK</span> Сообщество ВК
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="card reveal" href="https://t.me/lavanda_flower_chaik" target="_blank" rel="noopener">
+      <span class="appicon tg"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9.04 15.47 8.9 19c.4 0 .58-.17.79-.38l1.89-1.8 3.92 2.87c.72.4 1.23.19 1.42-.67l2.6-12.17c.23-1.07-.39-1.5-1.09-1.24L3.34 9.5c-1.06.41-1.04 1 .02 1.27l4.28 1.33 9.93-6.26c.47-.29.89-.13.54.18L9.04 15.47z"/></svg></span>
+      Наш Telegram
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="card reveal" href="https://vk.ru/chaiklavanda" target="_blank" rel="noopener">
+      <span class="appicon vk">VK</span> ЛАВАНДА в ВК
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="card reveal" href="https://www.instagram.com/lavanda_flowers_chaik/" target="_blank" rel="noopener">
+      <span class="appicon ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff" stroke="none"/></svg></span>
+      Мы в Instagram
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <div class="card info reveal">
+      <span class="clock-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#4a8354" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <span>Режим работы<small>Будние дни с 8:00 до 17:00</small></span>
+    </div>
+
+    <a class="card reveal" href="tel:+79223461812">
+      <span class="appicon" style="background:linear-gradient(180deg,#5a9a64,#2f5d3a)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></span>
+      Позвонить
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <footer>© ЛАВАНДА · Тепличное хозяйство<br>г. Чайковский</footer>
+  </main>
+</div>
+
+<div class="sticky" id="sticky">
+  <a class="s-call" href="tel:+79223461812">
+    <svg viewBox="0 0 24 24" fill="#2f5d3a"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+    Позвонить
+  </a>
+  <a class="s-order" href="https://vk.ru/market-229614800" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+    Заказать
+  </a>
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        e.target.style.transitionDelay = (Math.min(i,6)*70)+'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const sticky = document.getElementById('sticky');
+  const hero = document.querySelector('.hero-media');
+  const onScroll = ()=> sticky.classList.toggle('show', window.scrollY > hero.offsetHeight*0.55);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+</script>
+</body>
+</html>
